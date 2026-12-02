@@ -4,6 +4,7 @@ int** transpose(int** matrix, int matrixSize, int* matrixColSize, int* returnSiz
     int rows = matrixSize;
     int cols = matrixColSize[0];
 
+    // The transposed matrix has 'cols' rows and 'rows' columns
     *returnSize = cols;
     *returnColumnSizes = (int*)malloc(cols * sizeof(int));
     int** result = (int**)malloc(cols * sizeof(int*));
@@ -13,6 +14,7 @@ int** transpose(int** matrix, int matrixSize, int* matrixColSize, int* returnSiz
         result[i] = (int*)malloc(rows * sizeof(int));
     }
 
+    // Swap row and column indices
     for (int i = 0; i < rows; i++) {
         for (int j = 0; j < cols; j++) {
             result[j][i] = matrix[i][j];
